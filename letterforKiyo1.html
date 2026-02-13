@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Dearest Kiyoka</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --primary: #ff4d6d; --dark: #0c0204; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: radial-gradient(circle, #2d0810 0%, #0c0204 100%);
+    font-family: 'Quicksand', sans-serif; padding: 20px; color: white; overflow-x: hidden;
+  }
+  .vignette { position: fixed; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 150px rgba(0,0,0,0.9); pointer-events: none; z-index: 5; }
+  .cassette-box { width: 220px; height: 140px; background: #222; border-radius: 10px; border: 3px solid #333; margin-bottom: 30px; position: relative; overflow: hidden; z-index: 10; transition: 0.8s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+  .cassette-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+  .playing { transform: scale(1.05) translateY(-10px); border-color: var(--primary); box-shadow: 0 0 25px var(--primary); }
+  .letter-box { width: 100%; max-width: 500px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border-radius: 20px; padding: 30px; border: 1px solid rgba(255, 255, 255, 0.1); z-index: 10; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+  .letter-box h1 { font-family: 'Dancing Script', cursive; color: var(--primary); font-size: 35px; margin-bottom: 25px; text-align: center; }
+  #typed-text { font-size: 17px; line-height: 1.9; white-space: pre-wrap; color: #f0f0f0; }
+  #start-btn { padding: 15px 45px; font-size: 18px; font-weight: bold; color: white; background: var(--primary); border: none; border-radius: 50px; cursor: pointer; z-index: 20; box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4); }
+</style>
+</head>
+<body>
+<div class="vignette"></div>
+<audio id="audio" src="https://files.catbox.moe/791c18.mp3" loop></audio>
+<div class="cassette-box" id="cassette"><img src="https://i.ibb.co/Lp21wzC/lovers-rock-cassette.png"></div>
+<button id="start-btn">Open Message for Kiyoka</button>
+<div class="letter-box" id="letter">
+  <h1>To My Dearest Kiyoka ❤️</h1>
+  <div id="typed-text"></div>
+</div>
+<script>
+  const startBtn = document.getElementById('start-btn'), letterBox = document.getElementById('letter'),
+        typedContainer = document.getElementById('typed-text'), audio = document.getElementById('audio'), cassette = document.getElementById('cassette');
+  const text = `I’m writing this while "Lovers Rock" plays, thinking about the distance between us. They say miles can separate people, but they can never separate hearts that are meant to be.
+
+I want you to know that you are the only person who truly understands me. In a world full of noise, you are the only one who knows the silence of my heart. I’ve never felt this kind of connection with anyone else, and honestly, I don't want to.
+
+My love for you is absolute. It’s the kind of love that lives forever—a "love to death" that transcends any distance. So please, wait for me. One day, I will erase the distance between us. I will find my way to you, and I will finally hold you in real life.
+
+But if, by some twist of fate, a day comes when we no longer love each other, it’s okay. I won’t regret a single second. I feel so incredibly lucky just to have been loved by you. No matter where life takes us, you will always be the first in my heart, forever and always.
+
+Happy Valentine’s Day, my everything. ❤️`;
+  let i = 0;
+  function typeWriter() { if (i < text.length) { typedContainer.innerHTML += text.charAt(i); i++; setTimeout(typeWriter, 55); } }
+  startBtn.addEventListener('click', () => {
+    startBtn.style.display = 'none';
+    audio.play();
+    cassette.classList.add('playing');
+    letterBox.style.display = 'block';
+    typeWriter();
+  });
+</script>
+</body>
+</html>

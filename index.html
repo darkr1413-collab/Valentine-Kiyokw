@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine for Kiyoka</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; font-family: 'Quicksand', sans-serif; }
+  body{
+    min-height:100vh; display:flex; justify-content:center; align-items:center;
+    background: radial-gradient(circle, #3d0a14 0%, #120306 100%);
+    overflow-x: hidden; padding: 20px;
+  }
+  .card{
+    width:100%; max-width:400px; background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px; padding: 30px 20px; text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6); z-index: 10;
+  }
+  h1 { font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 28px; margin-bottom: 25px; }
+  .gif-container { width: 100%; height: 200px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; }
+  #gif { max-height: 100%; max-width: 100%; border-radius: 20px; object-fit: contain; }
+  .buttons-container { display: flex; justify-content: center; align-items: center; gap: 15px; min-height: 120px; }
+  button { border: none; cursor: pointer; font-weight: 700; border-radius: 50px; transition: all 0.2s ease-in-out; }
+  #yes { background: linear-gradient(45deg, #ff4d6d, #c9184a); color: white; padding: 14px 30px; font-size: 16px; }
+  #no { background: #2a2a2a; color: #888; padding: 14px 30px; font-size: 16px; position: relative; z-index: 100; }
+  
+  #scratch-container {
+    display: none; position: relative; width: 280px; height: 100px;
+    margin: 20px auto; background: #ff4d6d; border-radius: 15px;
+    overflow: hidden; cursor: crosshair; box-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+  }
+  .scratch-text {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: white; font-weight: bold; font-size: 14px; width: 100%; text-align: center; pointer-events: none;
+  }
+  #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; touch-action: none; }
+  .heart-fly { position: fixed; font-size: 24px; pointer-events: none; z-index: 999; animation: flyUp 2s ease-out forwards; }
+  @keyframes flyUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-250px) scale(1.5); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="title">Will you be my Valentine, Kiyoka? ❤️</h1>
+  <div class="gif-container"><img id="gif" src="denjiflower.gif"></div>
+  <div class="buttons-container">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+  <div id="scratch-container">
+      <div class="scratch-text">📩 KLICK TO OPEN MY LETTER</div>
+      <canvas id="scratch-canvas"></canvas>
+  </div>
+</div>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const title = document.getElementById("title");
+const gif = document.getElementById("gif");
+const scratchContainer = document.getElementById("scratch-container");
+const canvas = document.getElementById("scratch-canvas");
+const ctx = canvas.getContext("2d");
+
+let yesPaddingV = 14, yesPaddingH = 30, yesFontSize = 16, textIdx = 0;
+const noTexts = ["wrong click right?", "Really?", "Don't do this please", "Wrong!", "Press yes!", "Kiyoka...", "Just give up", "Nsoajwjsosjensno", "Noob!", "Catch me if you can!", "Ahahahah!"];
+
+function teleport() {
+    const x = Math.random() * (window.innerWidth - no.offsetWidth - 60);
+    const y = Math.random() * (window.innerHeight - no.offsetHeight - 60);
+    no.style.position = "fixed";
+    no.style.left = Math.max(30, x) + "px";
+    no.style.top = Math.max(30, y) + "px";
+    no.textContent = noTexts[textIdx % noTexts.length];
+    textIdx++;
+    yesPaddingV += 8; yesPaddingH += 12; yesFontSize += 4;
+    yes.style.padding = `${yesPaddingV}px ${yesPaddingH}px`;
+    yes.style.fontSize = `${yesFontSize}px`;
+    if (yesFontSize > 80) no.style.display = "none";
+}
+
+no.addEventListener("mouseover", teleport);
+no.addEventListener("touchstart", (e) => { e.preventDefault(); teleport(); });
+
+yes.onclick = () => {
+    title.textContent = "I knew it! Love you so much, Kiyoka! ❤️";
+    gif.src = "rezeflower.gif";
+    yes.style.display = "none"; no.style.display = "none";
+    scratchContainer.style.display = "block";
+    initScratchCard();
+    for(let i=0; i<40; i++) {
+        setTimeout(() => {
+            const h = document.createElement("div"); h.className = "heart-fly"; h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw"; h.style.top = Math.random() * 100 + "vh";
+            document.body.appendChild(h); setTimeout(() => h.remove(), 2000);
+        }, i * 50);
+    }
+};
+
+function initScratchCard() {
+    canvas.width = scratchContainer.offsetWidth; canvas.height = scratchContainer.offsetHeight;
+    ctx.fillStyle = "#2a2a2a"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#888"; ctx.font = "bold 12px Quicksand"; ctx.textAlign = "center";
+    ctx.fillText("SCRATCH HERE ✨", canvas.width/2, canvas.height/2 + 5);
+    
+    let isDrawing = false, scratchedAmount = 0;
+    function scratch(e) {
+        if (!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.pageX || (e.touches ? e.touches[0].pageX : 0)) - rect.left;
+        const y = (e.pageY || (e.touches ? e.touches[0].pageY : 0)) - rect.top;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath(); ctx.arc(x, y, 25, 0, Math.PI * 2); ctx.fill();
+        scratchedAmount++;
+        // threshold pindah halaman
+        if (scratchedAmount > 150) { 
+    setTimeout(() => { 
+        window.location.href = "syahrul.html"; 
+    }, 500); 
+}
+    }
+    canvas.addEventListener("mousedown", () => isDrawing = true);
+    canvas.addEventListener("touchstart", (e) => { isDrawing = true; scratch(e); });
+    window.addEventListener("mouseup", () => isDrawing = false);
+    window.addEventListener("touchend", () => isDrawing = false);
+    canvas.addEventListener("mousemove", scratch);
+    canvas.addEventListener("touchmove", (e) => { e.preventDefault(); scratch(e); });
+}
+</script>
+</body>
+</html>

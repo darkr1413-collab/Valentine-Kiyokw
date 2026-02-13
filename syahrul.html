@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Kiyoka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fce4ec;
+            --env-color: #d81b60;
+            --env-dark: #ad1457;
+            --paper-color: #ffffff;
+            --glow-color: #ff1744;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- Animasi Kelopak Bunga Berjatuhan --- */
+        .petals {
+            position: fixed;
+            top: -10%;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: #ff4d6d;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Amplop --- */
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: linear-gradient(135deg, var(--env-color), var(--env-dark));
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            cursor: pointer;
+            animation: shake 0.8s infinite ease-in-out;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .envelope-wrapper.open { animation: none; }
+
+        /* Penutup Atas */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-top: 120px solid var(--env-dark);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            z-index: 5;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        /* Bagian Depan (Agar Tidak Tembus) */
+        .pocket {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4; /* Di atas kertas */
+        }
+
+        /* Segitiga Samping & Bawah yang Rapat */
+        .pocket::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #f06292;
+            border-right: 160px solid #f06292;
+            border-top: 110px solid transparent;
+            border-bottom: 110px solid #ec407a;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        /* Kertas Surat */
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 3%;
+            width: 94%;
+            height: 190px;
+            background: var(--paper-color);
+            border-radius: 8px;
+            z-index: 2;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.7s ease-in-out;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .letter { transform: translateY(-150px); z-index: 6; }
+
+        .letter h2 { font-family: 'Dancing Script', cursive; color: var(--env-dark); margin: 0; font-size: 26px; }
+        .letter p { font-size: 13px; color: #444; line-height: 1.4; margin: 5px 0; }
+
+        .btn-link {
+            display: block;
+            margin: 10px auto;
+            padding: 8px 0;
+            width: 80%;
+            background: var(--env-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px var(--glow-color);
+            animation: glowing 1.5s infinite;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .envelope-wrapper.open .btn-link { pointer-events: auto; opacity: 1; }
+
+        @keyframes glowing {
+            0% { box-shadow: 0 0 5px var(--glow-color); }
+            50% { box-shadow: 0 0 20px var(--glow-color); }
+            100% { box-shadow: 0 0 5px var(--glow-color); }
+        }
+
+        .heart {
+            position: absolute;
+            top: 105px;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 30px;
+            height: 30px;
+            background: #ff1744;
+            z-index: 7;
+            transition: 0.3s;
+        }
+        .heart::before, .heart::after {
+            content: ""; position: absolute; width: 30px; height: 30px;
+            background: #ff1744; border-radius: 50%;
+        }
+        .heart::before { top: -15px; left: 0; }
+        .heart::after { left: -15px; top: 0; }
+
+        .envelope-wrapper.open .heart { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="petals" id="petals"></div>
+
+    <div class="envelope-wrapper" onclick="openEnvelope()">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter">
+            <h2>Hi Kiyoka!</h2>
+            <p>Happy Valentine's Day to my favorite person! ❤️</p>
+            <p>I'm so lucky to have you. Thanks for always being there!</p>
+            
+            <a href="letterforKiyo1.html" class="btn-link">OPEN</a>
+            
+            <p style="font-size: 11px; font-weight: 600; color: var(--env-dark);">Love, Syahrul</p>
+        </div>
+        <div class="heart"></div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            document.querySelector('.envelope-wrapper').classList.toggle('open');
+        }
+
+        // Script untuk bikin kelopak bunga random
+        const container = document.getElementById('petals');
+        for (let i = 0; i < 25; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const size = Math.random() * 10 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(petal);
+        }
+    </script>
+
+</body>
+</html>
